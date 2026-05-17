@@ -107,8 +107,6 @@ function App() {
     0,
   );
 
-  console.log(questions);
-
   useEffect(() => {
     fetch("http://localhost:8000/questions")
       .then((res) => res.json())

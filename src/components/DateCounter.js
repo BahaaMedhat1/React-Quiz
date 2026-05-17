@@ -2,7 +2,6 @@ import { useReducer } from "react";
 const initialState = { count: 0, step: 0 };
 
 function reduce(state, action) {
-  // console.log(state, action);
   // if (action.type === "inc") return state + 1;
   // if (action.type === "dec") return state - 1;
   // if (action.type === "setCount") return action.payload;

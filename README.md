@@ -45,12 +45,6 @@ The app fetches quiz questions from a local API and allows users to answer quest
 
 ---
 
-# Live Demo
-
-🔗 [Live App](https://your-live-demo-link.com)
-
----
-
 # Installation
 
 ## 1. Clone Repository
