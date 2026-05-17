@@ -7,9 +7,12 @@ import Question from "./Question.js";
 import NextButton from "./NextButton.js";
 import Progress from "./Progress.js";
 import FinishScreen from "./FinishScreen.js";
+import Timer from "./Timer.js";
+import Footer from "./Footer.js";
 
 import { useEffect, useReducer } from "react";
 
+const SECS_PER_QUESTIONS = 30;
 const initialState = {
   questions: [],
   status: "loading",
@@ -18,6 +21,7 @@ const initialState = {
   points: 0,
   nextQuestion: 0,
   highScore: 0,
+  secondsRemain: 10,
 };
 
 function reducer(state, action) {
@@ -27,7 +31,11 @@ function reducer(state, action) {
     case "dataFailed":
       return { ...state, questions: [], status: "failed" };
     case "start":
-      return { ...state, status: "active" };
+      return {
+        ...state,
+        status: "active",
+        secondsRemain: state.questions.length * SECS_PER_QUESTIONS,
+      };
     case "newAnswer":
       const question = state.questions.at(state.index);
       return {
@@ -57,6 +65,13 @@ function reducer(state, action) {
         questions: state.questions,
       };
 
+    case "tick":
+      return {
+        ...state,
+        secondsRemain: state.secondsRemain - 1,
+        status: state.secondsRemain === 0 ? "finish" : state.status,
+      };
+
     default:
       throw new Error("Action UnKnown");
   }
@@ -81,8 +96,10 @@ function App() {
   //   fetchQuestion();
   // }, []);
 
-  const [{ status, questions, index, answer, points, highScore }, dispatch] =
-    useReducer(reducer, initialState);
+  const [
+    { status, questions, index, answer, points, highScore, secondsRemain },
+    dispatch,
+  ] = useReducer(reducer, initialState);
 
   const numQuestions = questions.length;
   const MaxPossiblePoints = questions.reduce(
@@ -122,12 +139,15 @@ function App() {
               dispatch={dispatch}
               answer={answer}
             />
-            <NextButton
-              dispatch={dispatch}
-              answer={answer}
-              numQuestions={numQuestions}
-              index={index}
-            />
+            <Footer>
+              <Timer dispatch={dispatch} secondsRemain={secondsRemain} />
+              <NextButton
+                dispatch={dispatch}
+                answer={answer}
+                numQuestions={numQuestions}
+                index={index}
+              />
+            </Footer>
           </>
         )}
         {status === "finish" && (
